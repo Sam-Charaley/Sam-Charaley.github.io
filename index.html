@@ -1,0 +1,22 @@
+---
+layout: default
+title: Home
+---
+<h1>Sam Charaley</h1>
+<p>Student in West Vancouver. I do machine learning research (fairness in medical imaging, music and emotion), build web apps, and play the violin. <span class="todo">TODO: rewrite this in your own words, two sentences max.</span></p>
+
+{%- assign featured = site.projects | where: "featured", true | sort: "date" | reverse %}
+{%- if featured.size > 0 %}
+<p class="label">Selected projects</p>
+{% include project-rows.html projects=featured %}
+<p class="small mono"><a href="{{ '/projects/' | relative_url }}">all projects →</a></p>
+{%- endif %}
+
+{%- if site.posts.size > 0 %}
+<p class="label">Recent writing</p>
+<ul class="log">
+  {%- for post in site.posts limit: 5 %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}

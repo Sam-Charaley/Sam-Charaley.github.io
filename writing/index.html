@@ -1,0 +1,11 @@
+---
+title: Writing
+layout: default
+---
+<h1>Writing</h1>
+<p class="muted">Project logs and notes. Also available as <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+<ul class="log">
+  {%- for post in site.posts %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {%- endfor %}
+</ul>

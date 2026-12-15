@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.url != "/" %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.summary | default: page.description | default: site.description | strip_html | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.summary | default: site.description | strip_html | escape }}">
+  {%- if page.image %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}">{% endif %}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+  {% include header.html %}
+  <main class="wrap">
+{{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>
+        {%- if site.github.build_revision -%}
+        built from <a href="https://github.com/{{ site.repo }}/commit/{{ site.github.build_revision }}">{{ site.github.build_revision | slice: 0, 7 }}</a> on {{ site.time | date: "%Y-%m-%d" }}
+        {%- else -%}
+        built {{ site.time | date: "%Y-%m-%d" }}
+        {%- endif -%}
+      </span>
+      <span>
+        <a href="https://github.com/{{ site.repo }}">source</a> ·
+        <a href="{{ '/feed.xml' | relative_url }}">rss</a> ·
+        <a href="{{ site.github_profile }}">github</a>
+      </span>
+    </div>
+  </footer>
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body>
+</html>

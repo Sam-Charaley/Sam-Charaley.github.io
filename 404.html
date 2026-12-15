@@ -1,0 +1,8 @@
+---
+title: 404
+permalink: /404.html
+layout: default
+---
+<h1>404</h1>
+<p class="mono"><span id="p"></span> not found. <a href="{{ '/' | relative_url }}">home</a> · <a href="{{ '/projects/' | relative_url }}">projects</a></p>
+<script>document.getElementById("p").textContent = location.pathname;</script>

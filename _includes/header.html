@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="{{ '/' | relative_url }}">Sam Charaley</a>
+    <nav class="site-nav">
+      {%- assign here = page.url -%}
+      <a href="{{ '/projects/' | relative_url }}"{% if here contains '/projects/' %} aria-current="page"{% endif %}>projects</a>
+      <a href="{{ '/papers/' | relative_url }}"{% if here contains '/papers/' %} aria-current="page"{% endif %}>papers</a>
+      <a href="{{ '/writing/' | relative_url }}"{% if here contains '/writing/' %} aria-current="page"{% endif %}>writing</a>
+      <a href="{{ '/about/' | relative_url }}"{% if here contains '/about/' %} aria-current="page"{% endif %}>about</a>
+    </nav>
+  </div>
+</header>

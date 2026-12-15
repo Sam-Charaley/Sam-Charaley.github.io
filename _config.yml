@@ -1,0 +1,38 @@
+title: Sam Charaley
+description: Projects, papers, and notes by Sam Charaley.
+author: Sam Charaley
+url: https://sam-charaley.github.io
+baseurl: ""
+github_profile: https://github.com/Sam-Charaley
+repo: Sam-Charaley/Sam-Charaley.github.io
+
+plugins:
+  - jekyll-feed
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+timezone: America/Vancouver
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+permalink: /writing/:year/:title/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - PROJECT_TEMPLATE.md
+  - POST_TEMPLATE.md
+  - Gemfile
+  - Gemfile.lock

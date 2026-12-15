@@ -1,0 +1,23 @@
+# The categories a project can belong to, in the order they show on the site.
+# To add a new one, add three lines here, then use its key in a project's "category:".
+# A category with no projects is hidden automatically.
+
+- key: research
+  name: Research
+  blurb: Questions I tried to answer with data.
+
+- key: software
+  name: Software
+  blurb: Apps and tools people can use.
+
+- key: music
+  name: Music
+  blurb: Performing, arranging, and analysing music.
+
+- key: making
+  name: Making
+  blurb: 3D printing, keyboards, and other things built by hand.
+
+- key: other
+  name: Other
+  blurb: Everything else worth keeping.

@@ -1,0 +1,36 @@
+---
+title: Projects
+layout: default
+---
+<h1>Projects</h1>
+{%- assign all = site.projects | where_exp: "p", "p.hidden != true" | sort: "date" | reverse %}
+
+<p class="filter" id="filter">
+  <a href="#" data-kind="all" aria-current="true">all<sup>{{ all.size }}</sup></a>
+  {%- for c in site.data.categories %}
+  {%- assign n = all | where: "category", c.key %}
+  {%- if n.size > 0 %} · <a href="#{{ c.key }}" data-kind="{{ c.key }}">{{ c.name | downcase }}<sup>{{ n.size }}</sup></a>{% endif %}
+  {%- endfor %}
+</p>
+
+{% include project-rows.html projects=all %}
+
+<script>
+(function () {
+  var links = document.querySelectorAll('#filter a');
+  var rows = document.querySelectorAll('table.index tbody tr');
+  function apply() {
+    var kind = location.hash.slice(1) || 'all';
+    if (!document.querySelector('#filter a[data-kind="' + kind + '"]')) kind = 'all';
+    links.forEach(function (a) { a.setAttribute('aria-current', a.dataset.kind === kind); });
+    rows.forEach(function (r) { r.hidden = kind !== 'all' && r.dataset.kind !== kind; });
+  }
+  links[0].addEventListener('click', function (e) {
+    e.preventDefault();
+    history.replaceState(null, '', location.pathname);
+    apply();
+  });
+  window.addEventListener('hashchange', apply);
+  apply();
+})();
+</script>

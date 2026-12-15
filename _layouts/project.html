@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{%- assign cat = site.data.categories | where: "key", page.category | first -%}
+<div class="crumbs"><a href="{{ '/projects/' | relative_url }}">projects</a> / <a href="{{ '/projects/' | relative_url }}#{{ page.category }}">{{ cat.name | default: page.category | downcase }}</a></div>
+<h1>{{ page.title }}</h1>
+{%- if page.summary %}
+<p>{{ page.summary }}</p>
+{%- endif %}
+
+<dl class="meta">
+  {%- if page.status %}<dt>status</dt><dd>{{ page.status | downcase }}</dd>{% endif %}
+  {%- if page.date %}<dt>started</dt><dd>{{ page.date | date: "%Y-%m" }}</dd>{% endif %}
+  {%- if page.role %}<dt>role</dt><dd>{{ page.role }}</dd>{% endif %}
+  {%- if page.tags %}<dt>stack</dt><dd>{{ page.tags | join: ", " }}</dd>{% endif %}
+  {%- if page.result %}<dt>result</dt><dd>{{ page.result }}</dd>{% endif %}
+  {%- if page.links %}<dt>links</dt><dd>{% for l in page.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{% endif %}
+</dl>
+
+{%- if page.image %}
+<figure><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}"></figure>
+{%- endif %}
+
+{%- if page.youtube %}
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="{{ page.title | escape }}" allowfullscreen loading="lazy"></iframe></div>
+{%- endif %}
+
+{%- for a in page.audio %}
+<figure><audio controls preload="none" src="{{ a.file | relative_url }}"></audio><figcaption>{{ a.caption }}</figcaption></figure>
+{%- endfor %}
+
+<div class="prose">
+{{ content }}
+</div>
+
+{%- if page.gallery %}
+<h2>Photos</h2>
+<div class="gallery">
+  {%- for g in page.gallery %}
+  <figure><a href="{{ g.file | relative_url }}"><img src="{{ g.file | relative_url }}" alt="{{ g.caption | escape }}" loading="lazy"></a>{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+  {%- endfor %}
+</div>
+{%- endif %}
+
+{%- assign slug = page.slug | default: page.name | remove: ".md" -%}
+{%- assign updates = site.posts | where: "project", slug -%}
+{%- if updates.size > 0 %}
+<h2>Log</h2>
+<ul class="log">
+  {%- for post in updates %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+
+<p class="page-foot"><a href="https://github.com/{{ site.repo }}/blob/main/{{ page.path }}">view source</a> · <a href="https://github.com/{{ site.repo }}/commits/main/{{ page.path }}">history</a></p>

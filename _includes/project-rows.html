@@ -1,0 +1,20 @@
+{%- comment -%} Renders projects as table rows. Pass projects=... {%- endcomment -%}
+<table class="index">
+  <thead><tr><th>Year</th><th>Project</th><th>Kind</th><th>Status</th></tr></thead>
+  <tbody>
+  {%- for p in include.projects %}
+    {%- assign cat = site.data.categories | where: "key", p.category | first -%}
+    {%- assign s = p.status | downcase -%}
+    {%- if s == "live" %}{% assign sc = "status-live" %}{% elsif s == "done" %}{% assign sc = "status-done" %}{% else %}{% assign sc = "status-wip" %}{% endif %}
+    <tr data-kind="{{ p.category }}">
+      <td class="year">{{ p.date | date: "%Y" }}</td>
+      <td>
+        <div class="title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></div>
+        {%- if p.summary %}<div class="desc">{{ p.summary }}</div>{% endif %}
+      </td>
+      <td class="kind">{{ cat.name | default: p.category | downcase }}</td>
+      <td class="status"><span class="{{ sc }}">{{ p.status | downcase }}</span></td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>

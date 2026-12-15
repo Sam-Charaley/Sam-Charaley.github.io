@@ -1,0 +1,124 @@
+---
+title: Add a project
+layout: default
+permalink: /new/
+noindex: true
+---
+<h1>Add a project</h1>
+<p class="muted">Not linked from the site. Fill in, open on GitHub, commit. Pages rebuilds in about a minute.</p>
+
+<div class="form" id="f">
+  <label>title</label>
+  <input id="title" placeholder="Keyboard build: aluminium 65%">
+
+  <label>category</label>
+  <select id="category">
+    {% for c in site.data.categories %}<option value="{{ c.key }}">{{ c.name }}</option>{% endfor %}
+  </select>
+
+  <label>status</label>
+  <select id="status"><option>Done</option><option>In progress</option><option>Live</option><option>Idea</option></select>
+
+  <label>date started</label>
+  <input id="date" type="date">
+
+  <label>one-sentence summary <span class="muted">(what it is and why it's interesting)</span></label>
+  <input id="summary">
+
+  <label>result <span class="muted">(one line with a real outcome or number; leave blank if there isn't one yet)</span></label>
+  <input id="result">
+
+  <label>tools or tags <span class="muted">(comma separated)</span></label>
+  <input id="tags" placeholder="Python, 3D printing, violin">
+
+  <label>cover image <span class="muted">(file name you uploaded to assets/img/projects/, optional)</span></label>
+  <input id="image" placeholder="keyboard-cover.jpg">
+
+  <label>youtube link <span class="muted">(optional)</span></label>
+  <input id="youtube" placeholder="https://www.youtube.com/watch?v=...">
+
+  <label>links <span class="muted">(one per line as: label | url)</span></label>
+  <textarea id="links" style="min-height:4rem" placeholder="code | https://github.com/Sam-Charaley/..."></textarea>
+
+  <label>show on home page?</label>
+  <select id="featured"><option value="">No</option><option value="true">Yes</option></select>
+
+  <label>write-up <span class="muted">(Markdown. Use ## for headings, - for bullet points)</span></label>
+  <textarea id="body">## Why I did it
+
+## What happened
+
+## What I'd do differently
+</textarea>
+
+  <div class="row"><button type="button" id="go">open on github</button>
+  <button class="ghost" type="button" id="copy">copy</button>
+  <a class="button ghost" href="https://github.com/{{ site.repo }}/upload/main/assets/img/projects" target="_blank" rel="noopener">upload images</a></div>
+
+  <p class="label">_projects/<span id="fname">untitled.md</span></p>
+  <pre class="output" id="out"></pre>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var REPO = "{{ site.repo }}";
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  $('date').value = today();
+
+  function q(s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; }
+  function slugify(s) {
+    return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'new-project';
+  }
+  function ytId(u) {
+    var m = String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);
+    return m ? m[1] : (/^[\w-]{11}$/.test(u.trim()) ? u.trim() : '');
+  }
+
+  function build() {
+    var L = ['---'];
+    L.push('title: ' + q($('title').value || 'Untitled'));
+    L.push('category: ' + $('category').value);
+    L.push('date: ' + ($('date').value || today()));
+    L.push('status: ' + $('status').value);
+    if ($('featured').value) L.push('featured: true');
+    if ($('summary').value.trim()) L.push('summary: ' + q($('summary').value.trim()));
+    if ($('result').value.trim()) L.push('result: ' + q($('result').value.trim()));
+    var tags = $('tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (tags.length) L.push('tags: [' + tags.map(q).join(', ') + ']');
+    var img = $('image').value.trim();
+    if (img) L.push('image: /assets/img/projects/' + img.replace(/^.*\//, ''));
+    var yt = ytId($('youtube').value);
+    if (yt) L.push('youtube: ' + yt);
+    var links = $('links').value.split('\n').map(function (l) { return l.split('|'); })
+      .filter(function (p) { return p.length === 2 && p[0].trim() && p[1].trim(); });
+    if (links.length) {
+      L.push('links:');
+      links.forEach(function (p) { L.push('  - label: ' + q(p[0].trim())); L.push('    url: ' + q(p[1].trim())); });
+    }
+    L.push('---', '', $('body').value.trim(), '');
+    return L.join('\n');
+  }
+
+  function update() { $('out').textContent = build(); $('fname').textContent = slugify($('title').value) + '.md'; }
+  document.querySelectorAll('#f input, #f select, #f textarea').forEach(function (el) {
+    el.addEventListener('input', update);
+  });
+  update();
+
+  $('go').addEventListener('click', function () {
+    var name = slugify($('title').value) + '.md';
+    var url = 'https://github.com/' + REPO + '/new/main/_projects?filename=' +
+      encodeURIComponent(name) + '&value=' + encodeURIComponent(build());
+    window.open(url, '_blank', 'noopener');
+  });
+  $('copy').addEventListener('click', function () {
+    var b = $('copy');
+    function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = 'copy'; }, 1500); }
+    try {
+      navigator.clipboard.writeText(build()).then(function () { done('copied'); }, function () { done('copy failed'); });
+    } catch (e) { done('copy failed'); }
+  });
+})();
+</script>
